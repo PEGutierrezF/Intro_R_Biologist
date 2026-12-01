@@ -9,6 +9,7 @@ library(PMCMRplus)
 library(ggplot2)
 library(ppcor)
 library(ggpubr) 
+library(ggcorrplot)
 
 # Install
 if(!require(devtools)) install.packages("devtools")
@@ -78,16 +79,15 @@ parcor <-
   ))))
 print(parcor)
 
-pcor(na.omit(chem))
-
-
-
-
-ggcorrplot(data, hc.order = TRUE, type = "lower",
-           lab = TRUE)
 
 # Compute a correlation matrix
 data <-  na.omit(chem)
 corr <- round(cor(data), 1)
 ggcorrplot(corr, hc.order = TRUE, type = "lower",
            lab = TRUE)
+
+ggcorrplot(corr, hc.order = TRUE, type = "lower",
+           lab = TRUE, method = "circle")
+
+ggcorrplot(corr, hc.order = TRUE, type = "lower",
+           lab = TRUE, outline.col = "white")
