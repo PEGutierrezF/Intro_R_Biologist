@@ -69,6 +69,8 @@ Welcome everyone. On this page, you will find the prompts for the R Tutorials th
 
 ### Module 16: [Simple Linear Regression](classes/Module 16 Simple Linear Regression/Simple-Linear-Regresion.html)
 
+### [wine quality](classes/Module 16 Simple Linear Regression/lecture_practice/wine_quality.xlsx)
+
 <br>
 
 <br>
