@@ -1,0 +1,166 @@
+---
+title: "Final Exam"
+author: "Pablo E. Gutiérrez-Fonseca"
+date: "`r format(Sys.time(), '%Y-%b-%d, %I:%M %p')`"
+output:
+  html_document:
+    df_print: paged
+subtitle: ''
+editor_options: 
+  markdown: 
+    wrap: sentence
+---
+
+### General Instructions / Instrucciones Generales
+
+- This is the Final Exam. Each question is worth 33 points.
+Este es el examen final. Cada pregunta vale 33 puntos.
+<br>
+
+- You must choose 3 out of the 4 questions to answer. **Your maximum score is therefore 100 points.**<br>
+Debe escoger 3 de las 4 preguntas para contestar. Su puntaje máximo será 100 puntos.
+<br>
+
+- It is **mandatory** that all your results, including tables and outputs, are always visible in your R Markdown document.
+Es **requisito** que todos los resultados, incluidas las tablas y salidas, sean siempre visibles en su documento de R Markdown.
+<br>
+
+- The exam must be completed and submitted during class time, on **Tuesday, December 14, 2026, from 3:00 to 5:00 PM.**
+El examen se debe realizar y entregar durante el tiempo de clase, es decir, Martes 14 de diciembre, de 3 a 5 pm.
+<br>
+
+- Work independently and make sure your code is reproducible.
+Trabaje de manera independiente y asegúrese de que su código sea reproducible.
+<br><br><br>
+
+<hr style="border: 1.5px solid #ccc;">
+### Load your libraries
+```{r message=F, warning=FALSE}
+library(ggplot2)
+library(dplyr)
+library(readxl)
+library(tidyverse)
+library(lessR)
+library(readxl)
+library(BSDA)
+library(RVAideMemoire) # shapiro.test
+library(car) # ncvTest
+library(coin) # effect size
+library(rstatix) # effect size
+```
+<br>
+
+### Import Your Data / Importar los datos
+- Use the appropriate command depending on the format of your dataset.-
+- Utilice el comando correspondiente según el formato de su conjunto de datos.
+```{r message=F, eval = FALSE}
+# Excel file
+example <- read_xlsx("data.xlsx")
+# CSV file
+example <- read.csv("data.csv")
+```
+<br>
+
+<hr style="border: 1.5px solid #ccc;">
+
+### ANOVA
+#### Land Use and Insect Diversity
+- [Adams et al. (2020)](https://esajournals.onlinelibrary.wiley.com/doi/10.1002/eap.2089) investigated how different land-use types influence insect diversity in California. They used insect traps to collect insects across different land-use types, including dense forest, developed areas, urban areas, and natural areas.
+- **Your task:** Compare insect richness among the different land-use types using the provided dataset. Use an appropriate statistical analysis to determine whether insect richness differs among land-use types and interpret your results.
+
+#### Uso de suelo y diversidad de insectos
+- [Adams et al. (2020)](https://esajournals.onlinelibrary.wiley.com/doi/10.1002/eap.2089) investigaron cómo los diferentes tipos de uso de suelo influyen en la diversidad de insectos en California. Utilizaron trampas para recolectar insectos en distintos tipos de uso de suelo, incluyendo bosques densos, áreas desarrolladas, zonas urbanas y áreas naturales.
+- **Su tarea:** Compare la riqueza de insectos entre los diferentes tipos de uso de suelo utilizando el conjunto de datos proporcionado. Realice un análisis estadístico apropiado para determinar si la riqueza de insectos difiere entre los tipos de uso de suelo e interprete sus resultados.
+
+#### Grading Rubric / Rúbrica de Evaluación
+- Model construction / Construcción del modelo: **10 points**
+- Evaluation of assumptions / Evaluación de los supuestos: **5 points**
+- Scientific paragraph (Background, Methodology, Results, and Interpretation) / Construcción del párrafo científico (Trasfondo, Metodología, Resultados e Interpretación): **10 points**
+- Correct interpretation of R outputs / Interpretación correcta de las salidas de R: **5 points**
+
+```{r include= FALSE}
+insect_richess <- read.csv("one way anova/insect_richness.csv")
+mod <-  aov(Richness~ urbanName, data= insect_richess)
+summary(mod)
+resid <- resid(mod)
+shapiro.test(resid)
+bartlett.test(Richness~ urbanName, data= insect_richess)
+```
+<br>
+<hr style="border: 1px dotted #1f77b4;">
+
+### Correlation
+#### Sexual Attractiveness and Survival in Guppies
+- [Brooks (2000)](https://www.nature.com/articles/35017552) investigated the relationship between male sexual attractiveness and offspring survival in guppies (Poecilia reticulata). The study examined whether male attractiveness was associated with different components of reproductive success and offspring fitness.
+- **Your task:** Using the provided dataset, evaluate the relationship between male attractiveness and survival. Perform an appropriate correlation analysis, visualize the relationship, and interpret your results.
+
+#### Atractivo sexual y supervivencia en guppies
+- [Brooks (2000)](https://www.nature.com/articles/35017552) investigó la relación entre el atractivo sexual de los machos y la supervivencia de sus descendientes en guppies (Poecilia reticulata). El estudio evaluó si el atractivo de los machos estaba asociado con diferentes componentes del éxito reproductivo y la condición física de sus descendientes.
+- **Su tarea:** Utilizando el conjunto de datos proporcionado, evalúe la relación entre el atractivo masculino y la supervivencia. Realice un análisis de correlación apropiado, visualice la relación e interprete sus resultados.
+
+#### Grading Rubric / Rúbrica de Evaluación
+- Construcción del modelo de correlación / Correlation model construction: 10 points
+- Evaluación de los supuestos / Evaluation of assumptions: 5 points
+- Construcción del párrafo científico (Background, Methodology, Results, and Interpretation): 10 points
+- Interpretación correcta de las salidas de R / Correct interpretation of R outputs: 5 points
+
+<br>
+<hr style="border: 1px dotted #1f77b4;">
+
+### t.test
+#### Predation and Horn Length in Horned Lizards
+- [Young et al. (2004)](https://www.science.org/doi/abs/10.1126/science.1094790?referrer=https%3A%2F%2Fscholar.google.com%2F) investigated whether predation by loggerhead shrikes influences horn length in flat-tailed horned lizards (*Phrynosoma mcallii*). They compared horn length between lizards that were alive and those that had been killed by predators.
+- **Your task:** Using the provided dataset, compare horn length between living and predated lizards. Perform an appropriate statistical analysis to determine whether mean horn length differs between the two groups and interpret your results.
+
+#### Depredación y longitud de los cuernos en lagartijas
+-  [Young et al. (2004)](https://www.science.org/doi/abs/10.1126/science.1094790?referrer=https%3A%2F%2Fscholar.google.com%2F) investigaron si la depredación por aves conocidas como *loggerhead shrikes* influye en la longitud de los cuernos de las lagartijas de cola plana (*Phrynosoma mcallii*). Compararon la longitud de los cuernos entre lagartijas vivas y aquellas que habían sido depredadas.
+- **Su tarea:** Utilizando el conjunto de datos proporcionado, compare la longitud de los cuernos entre las lagartijas vivas y las depredadas. Realice un análisis estadístico apropiado para determinar si existen diferencias en la longitud promedio de los cuernos entre ambos grupos e interprete sus resultados.
+
+#### Grading Rubric / Rúbrica
+- Model construction / Construcción del modelo: 10 points
+- Evaluation of assumptions / Evaluación de los supuestos: 5 points
+- Scientific paragraph (Background, Methodology, Results, and Interpretation) / Construcción del párrafo científico: 10 points
+- Correct interpretation of R outputs / Interpretación correcta de las salidas de R: 5 points
+
+```{r message = FALSE, warning = FALSE, include= F}
+lizards <- read.csv("independet t test wilcox.test/chap12e3HornedLizards.csv") 
+
+byf.shapiro(squamosalHornLength ~ Survival, data=lizards)
+
+wilcox.test(squamosalHornLength ~ Survival, 
+       data = lizards, 
+      # paired = FALSE,
+       var.equal = TRUE,
+       alternative='two.sided')
+```
+
+
+<br>
+<hr style="border: 1px dotted #1f77b4;">
+
+### Simple Linear Regression 
+#### Smoking and Lung Cancer Mortality
+- The [dataset](https://lib.stat.cmu.edu/DASL/Datafiles/SmokingandCancer.html) summarizes information from 25 occupational groups in England, examining the relationship between cigarette consumption and lung cancer mortality. Two indices were recorded: a smoking index and a lung cancer mortality index.
+- **Your task:** Using the provided dataset, evaluate the relationship between smoking and lung cancer mortality. Perform a simple linear regression to determine whether smoking index predicts lung cancer mortality index. Visualize the relationship and interpret your results.
+
+#### Consumo de cigarrillos y mortalidad por cáncer de pulmón
+- El [set de datos](https://lib.stat.cmu.edu/DASL/Datafiles/SmokingandCancer.html) resume información de 25 grupos ocupacionales en Inglaterra y examina la relación entre el consumo de cigarrillos y la mortalidad por cáncer de pulmón. Se registraron dos índices: un índice de consumo de cigarrillos y un índice de mortalidad por cáncer de pulmón.
+- **Su tarea:** Utilizando el conjunto de datos proporcionado, evalúe la relación entre el consumo de cigarrillos y la mortalidad por cáncer de pulmón. Realice una regresión lineal simple para determinar si el índice de consumo de cigarrillos predice el índice de mortalidad por cáncer de pulmón. Visualice la relación e interprete sus resultados.
+
+#### Grading Rubric / Rúbrica de Evaluación
+- Model construction / Construcción del modelo: 10 points
+- Evaluation of assumptions / Evaluación de los supuestos: 5 points
+- Scientific paragraph (Background, Methodology, Results, and Interpretation) / Construcción del párrafo científico: 10 points
+- Correct interpretation of R outputs / Interpretación correcta de las salidas de R: 5 points
+
+```{r include=F}
+smoke <- read_xlsx("linear regression/smoke.xlsx")
+mod1 <- lm(mortality ~ smoking, data = smoke)
+summary(mod1)
+smoke_res <- resid(mod1)
+shapiro.test(smoke_res)
+##the Breusch-Pagan test to assess homoscedasticity
+ncvTest(mod1)
+```
+
+<br><br><br>
