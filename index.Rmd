@@ -98,6 +98,9 @@ Welcome everyone. On this page, you will find the prompts for the R Tutorials th
 ## Midterm Exam
 ### [Midterm Exam (Fall 2026)](assignments/midterm/2026/midterm_examen.html)
 
+## Final Exam
+### [Final Exam (Fall 2025)](assignments/final_exam/2026/final_exam.html)
+
 <!--
 ### [RTutorial 4](assignments/assignment_4/assignment_4.html)
 ### [RTutorial 5](assignments/assignment_5/assignment_5.html)
@@ -140,9 +143,6 @@ Welcome everyone. On this page, you will find the prompts for the R Tutorials th
 
 <hr style="border: 1px solid #ccc;">
 
-
-## Final Exam
-### [Final Exam (Fall 2025)](assignments/final_exam/final_exam.html)
 -->
 <br><br>
 
