@@ -1622,7 +1622,7 @@ display: none;
 
 <h1 class="title toc-ignore">Final Exam</h1>
 <h4 class="author">Pablo E. Gutiérrez-Fonseca</h4>
-<h4 class="date">2026-Dec-17, 02:49 PM</h4>
+<h4 class="date">2026-Dec-17, 03:11 PM</h4>
 
 </div>
 
@@ -1736,6 +1736,27 @@ ajuste del modelo, según corresponda): <strong>3 points</strong></li>
 </div>
 <div id="anova-data" class="section level4">
 <h4><a href="one%20way%20anova/insect_richness.csv">Anova data</a></h4>
+<pre class="r"><code>insect_richess &lt;- read.csv(&quot;one way anova/insect_richness.csv&quot;)
+mod &lt;-  aov(Richness~ urbanName, data= insect_richess)
+summary(mod)</code></pre>
+<pre><code>##              Df Sum Sq Mean Sq F value  Pr(&gt;F)   
+## urbanName     3   1944   647.9   4.898 0.00254 **
+## Residuals   236  31216   132.3                   
+## ---
+## Signif. codes:  0 &#39;***&#39; 0.001 &#39;**&#39; 0.01 &#39;*&#39; 0.05 &#39;.&#39; 0.1 &#39; &#39; 1</code></pre>
+<pre class="r"><code>resid &lt;- resid(mod)
+shapiro.test(resid)</code></pre>
+<pre><code>## 
+##  Shapiro-Wilk normality test
+## 
+## data:  resid
+## W = 0.98187, p-value = 0.003671</code></pre>
+<pre class="r"><code>bartlett.test(Richness~ urbanName, data= insect_richess)</code></pre>
+<pre><code>## 
+##  Bartlett test of homogeneity of variances
+## 
+## data:  Richness by urbanName
+## Bartlett&#39;s K-squared = 1.2091, df = 3, p-value = 0.7508</code></pre>
 <br>
 <hr style="border: 1px dotted #1f77b4;">
 </div>
@@ -1787,6 +1808,27 @@ shorthand: <strong>3 points</strong></li>
 </div>
 <div id="correlation-data" class="section level4">
 <h4><a href="correlation/fish_guppies.csv">Correlation data</a></h4>
+<pre class="r"><code>fish &lt;- read.csv(&quot;correlation/fish_guppies.csv&quot;)
+shapiro.test(fish$fatherOrnamentation)</code></pre>
+<pre><code>## 
+##  Shapiro-Wilk normality test
+## 
+## data:  fish$fatherOrnamentation
+## W = 0.94899, p-value = 0.09717</code></pre>
+<pre class="r"><code>shapiro.test(fish$sonAttractiveness)</code></pre>
+<pre><code>## 
+##  Shapiro-Wilk normality test
+## 
+## data:  fish$sonAttractiveness
+## W = 0.97364, p-value = 0.5329</code></pre>
+<pre class="r"><code>fish_cor &lt;- cor.test(fish$fatherOrnamentation, fish$sonAttractiveness,
+         method=&#39;pearson&#39;)
+
+cor &lt;- fish_cor$estimate
+R_squared &lt;- cor^2
+R_squared</code></pre>
+<pre><code>##      cor 
+## 0.377124</code></pre>
 <br>
 <hr style="border: 1px dotted #1f77b4;">
 </div>
@@ -1840,6 +1882,30 @@ shorthand: <strong>3 points</strong></li>
 <div id="t-test-data" class="section level4">
 <h4><a href="independet%20t%20test%20wilcox.test/chap12e3HornedLizards.csv">t-test
 data</a></h4>
+<pre class="r"><code>lizards &lt;- read.csv(&quot;independet t test wilcox.test/chap12e3HornedLizards.csv&quot;) 
+
+byf.shapiro(squamosalHornLength ~ Survival, data=lizards)</code></pre>
+<pre><code>## 
+##  Shapiro-Wilk normality tests
+## 
+## data:  squamosalHornLength by Survival 
+## 
+##             W   p-value    
+## killed 0.9345 0.0648207 .  
+## living 0.9606 0.0002234 ***
+## ---
+## Signif. codes:  0 &#39;***&#39; 0.001 &#39;**&#39; 0.01 &#39;*&#39; 0.05 &#39;.&#39; 0.1 &#39; &#39; 1</code></pre>
+<pre class="r"><code>wilcox.test(squamosalHornLength ~ Survival, 
+       data = lizards, 
+      # paired = FALSE,
+       var.equal = TRUE,
+       alternative=&#39;two.sided&#39;)</code></pre>
+<pre><code>## 
+##  Wilcoxon rank sum test with continuity correction
+## 
+## data:  squamosalHornLength by Survival
+## W = 1181.5, p-value = 0.00002366
+## alternative hypothesis: true location shift is not equal to 0</code></pre>
 <br>
 <hr style="border: 1px dotted #1f77b4;">
 </div>
@@ -1893,6 +1959,39 @@ shorthand: <strong>3 points</strong></li>
 </div>
 <div id="slr-data" class="section level4">
 <h4><a href="linear%20regression/smoke.xlsx">SLR data</a></h4>
+<pre class="r"><code>smoke &lt;- read_xlsx(&quot;linear regression/smoke.xlsx&quot;)
+mod1 &lt;- lm(mortality ~ smoking, data = smoke)
+summary(mod1)</code></pre>
+<pre><code>## 
+## Call:
+## lm(formula = mortality ~ smoking, data = smoke)
+## 
+## Residuals:
+##     Min      1Q  Median      3Q     Max 
+## -30.107 -17.892   3.145  14.132  31.732 
+## 
+## Coefficients:
+##             Estimate Std. Error t value  Pr(&gt;|t|)    
+## (Intercept)  -2.8853    23.0337  -0.125     0.901    
+## smoking       1.0875     0.2209   4.922 0.0000566 ***
+## ---
+## Signif. codes:  0 &#39;***&#39; 0.001 &#39;**&#39; 0.01 &#39;*&#39; 0.05 &#39;.&#39; 0.1 &#39; &#39; 1
+## 
+## Residual standard error: 18.62 on 23 degrees of freedom
+## Multiple R-squared:  0.513,  Adjusted R-squared:  0.4918 
+## F-statistic: 24.23 on 1 and 23 DF,  p-value: 0.00005658</code></pre>
+<pre class="r"><code>smoke_res &lt;- resid(mod1)
+shapiro.test(smoke_res)</code></pre>
+<pre><code>## 
+##  Shapiro-Wilk normality test
+## 
+## data:  smoke_res
+## W = 0.96038, p-value = 0.422</code></pre>
+<pre class="r"><code>##the Breusch-Pagan test to assess homoscedasticity
+ncvTest(mod1)</code></pre>
+<pre><code>## Non-constant Variance Score Test 
+## Variance formula: ~ fitted.values 
+## Chisquare = 0.7130486, Df = 1, p = 0.39843</code></pre>
 <p><br><br><br></p>
 </div>
 </div>

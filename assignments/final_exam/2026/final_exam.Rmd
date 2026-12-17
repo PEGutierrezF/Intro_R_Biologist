@@ -81,7 +81,7 @@ example <- read.csv("data.csv")
 
 #### [Anova data](one way anova/insect_richness.csv)
 
-```{r include= FALSE}
+```{r include= T}
 insect_richess <- read.csv("one way anova/insect_richness.csv")
 mod <-  aov(Richness~ urbanName, data= insect_richess)
 summary(mod)
@@ -109,6 +109,19 @@ bartlett.test(Richness~ urbanName, data= insect_richess)
 
 #### [Correlation data](correlation/fish_guppies.csv)
 
+```{r}
+fish <- read.csv("correlation/fish_guppies.csv")
+shapiro.test(fish$fatherOrnamentation)
+shapiro.test(fish$sonAttractiveness)
+
+fish_cor <- cor.test(fish$fatherOrnamentation, fish$sonAttractiveness,
+         method='pearson')
+
+cor <- fish_cor$estimate
+R_squared <- cor^2
+R_squared
+```
+
 <br>
 <hr style="border: 1px dotted #1f77b4;">
 
@@ -129,7 +142,7 @@ bartlett.test(Richness~ urbanName, data= insect_richess)
 
 #### [t-test data](independet t test wilcox.test/chap12e3HornedLizards.csv)
 
-```{r message = FALSE, warning = FALSE, include= F}
+```{r message = FALSE, warning = FALSE, include= T}
 lizards <- read.csv("independet t test wilcox.test/chap12e3HornedLizards.csv") 
 
 byf.shapiro(squamosalHornLength ~ Survival, data=lizards)
@@ -161,7 +174,7 @@ wilcox.test(squamosalHornLength ~ Survival,
 
 #### [SLR data](linear regression/smoke.xlsx)
 
-```{r include=F}
+```{r include=T}
 smoke <- read_xlsx("linear regression/smoke.xlsx")
 mod1 <- lm(mortality ~ smoking, data = smoke)
 summary(mod1)
